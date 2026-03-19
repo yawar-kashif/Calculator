@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       
+
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: 'Arial', sans-serif;
+}
+
+.calculator {
+  background: #2d2d2d;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 320px;
+}
+
+h1 {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+#result {
+  width: 100%;
+  padding: 20px;
+  background: #1a1a1a;
+  color: #00ff00;
+  font-size: 32px;
+  text-align: right;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 2px solid #667eea;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#num {
+  width: 100%;
+  padding: 15px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 24px;
+  text-align: right;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 2px solid #667eea;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  padding: 20px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Number buttons */
+.num-btn {
+  background: #444;
+  color: #fff;
+}
+
+.num-btn:hover {
+  background: #555;
+}
+
+/* Operator buttons */
+.op-btn {
+  background: #667eea;
+  color: #fff;
+}
+
+.op-btn:hover {
+  background: #5568d3;
+}
+
+/* Equals button */
+.equals-btn {
+  background: #00ff00;
+  color: #000;
+  grid-column: span 2;
+}
+
+.equals-btn:hover {
+  background: #00cc00;
+}
+
+/* Clear button */
+.clear-btn {
+  background: #ff4444;
+  color: #fff;
+  grid-column: span 2;
+}
+
+.clear-btn:hover {
+  background: #cc0000;
+}
+    </style>
+</head>
+<body>
+
+   
+    <div class="calculator">
+  <h1>Calculator</h1>
+  <input type="text" id="result" value="0" readonly>
+  <input type="text" id="num" readonly>
+  
+  <div class="buttons">
+    <button class="clear-btn" onclick="clearAll()">AC</button>
+    <button class="op-btn" onclick="operator('/')">/</button>
+    <button class="op-btn" onclick="operator('*')">*</button>
+    
+    <button class="num-btn" onclick="foo('7')">7</button>
+    <button class="num-btn" onclick="foo('8')">8</button>
+    <button class="num-btn" onclick="foo('9')">9</button>
+    <button class="op-btn" onclick="operator('-')">-</button>
+    
+    <button class="num-btn" onclick="foo('4')">4</button>
+    <button class="num-btn" onclick="foo('5')">5</button>
+    <button class="num-btn" onclick="foo('6')">6</button>
+    <button class="op-btn" onclick="operator('+')">+</button>
+    
+    <button class="num-btn" onclick="foo('1')">1</button>
+    <button class="num-btn" onclick="foo('2')">2</button>
+    <button class="num-btn" onclick="foo('3')">3</button>
+    <button class="equals-btn" onclick="calculate()">=</button>
+    
+    <button class="num-btn" onclick="foo('0')" style="grid-column: span 2;">0</button>
+    <button class="num-btn" onclick="foo('.')">.</button>
+  </div>
+</div>
+    <script src="app.js"></script>
+</body>
+</html>
